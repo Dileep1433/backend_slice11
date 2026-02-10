@@ -1,0 +1,48 @@
+hazelcast:
+  cluster-name: my-hazelcast-cluster
+
+  instance-name: hz-instance-1
+
+  network:
+    port:
+      port: 5701
+      auto-increment: true
+      port-count: 20
+
+    join:
+      multicast:
+        enabled: false
+
+      tcp-ip:
+        enabled: true
+        members:
+          - 10.10.1.101
+          - 10.10.1.102
+          - 10.10.1.103
+
+  properties:
+    hazelcast.logging.type: slf4j
+    hazelcast.socket.client.bind.any: true
+    hazelcast.operation.call.timeout.millis: 60000
+
+  map:
+    default:
+      backup-count: 1
+      async-backup-count: 0
+      time-to-live-seconds: 3600
+      max-idle-seconds: 1800
+      eviction:
+        eviction-policy: LRU
+        max-size-policy: PER_NODE
+        size: 10000
+
+    session-cache:
+      backup-count: 2
+      time-to-live-seconds: 7200
+      eviction:
+        eviction-policy: LFU
+        max-size-policy: USED_HEAP_SIZE
+        size: 512
+
+  management-center:
+    scripting-enabled: false
